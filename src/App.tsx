@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Header from './components/Header';
 import RutTable from './components/RutTable';
+import RutValidator from './components/RutValidator';
 import Footer from './components/Footer';
 import { generateRut, calculateDV } from './utils/rutUtils';
 
@@ -25,6 +26,7 @@ const generateRandomEmails = (count: number): string[] => {
 const tabs = [
   { id: 'ruts', label: 'Tabla de RUTs' },
   { id: 'edad', label: 'Estimador de edad' },
+  { id: 'validar', label: 'Validador de RUT' },
 ];
 
 const App: React.FC = () => {
@@ -165,7 +167,7 @@ const App: React.FC = () => {
           role="tablist"
           aria-label="Herramientas de RUT"
           onKeyDown={handleTabKeyDown}
-          className="mx-auto mb-6 grid max-w-md grid-cols-2 gap-1 rounded-xl border border-gray-200 bg-white p-1 shadow-sm"
+          className="mx-auto mb-6 grid max-w-xl grid-cols-3 gap-1 rounded-xl border border-gray-200 bg-white p-1 shadow-sm"
         >
           {tabs.map(({ id, label }) => (
             <button
@@ -259,6 +261,15 @@ const App: React.FC = () => {
           <p className="mt-5 text-sm text-gray-600 bg-yellow-50 border border-yellow-200 rounded p-3">
             Este cálculo es una estimación basada en el número de RUT y puede presentar un margen de error de varios años.
           </p>
+        </section>
+        <section
+          id="panel-validar"
+          role="tabpanel"
+          aria-labelledby="tab-validar"
+          hidden={activeTab !== 'validar'}
+          className="max-w-2xl mx-auto bg-white rounded-lg shadow-md p-5 sm:p-6"
+        >
+          <RutValidator />
         </section>
       </main>
       <Footer />
