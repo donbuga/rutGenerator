@@ -186,10 +186,24 @@ const App: React.FC = () => {
         <section id="panel-ruts" role="tabpanel" aria-labelledby="tab-ruts" hidden={activeTab !== 'ruts'}>
           <div className="text-center mb-6">
             <button
+              type="button"
+              aria-label="Generar RUTs"
+              title="Generar RUTs"
               onClick={generateRutList}
-              className="bg-blue-500 text-white px-6 py-2 rounded shadow-md hover:bg-blue-600 transition"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-blue-700 text-white shadow-sm transition hover:bg-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
             >
-              Generar RUTs
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-5 w-5"
+              >
+                <path d="M20 4v5h-5M20 9a8 8 0 1 0 .1 6" />
+              </svg>
             </button>
           </div>
           <RutTable
