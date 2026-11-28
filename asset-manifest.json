@@ -1,15 +1,15 @@
 {
   "files": {
     "main.css": "/rutGenerator/static/css/main.83b7c8d0.css",
-    "main.js": "/rutGenerator/static/js/main.281f3c10.js",
+    "main.js": "/rutGenerator/static/js/main.7c6f917a.js",
     "static/js/453.4434bf6a.chunk.js": "/rutGenerator/static/js/453.4434bf6a.chunk.js",
     "index.html": "/rutGenerator/index.html",
     "main.83b7c8d0.css.map": "/rutGenerator/static/css/main.83b7c8d0.css.map",
-    "main.281f3c10.js.map": "/rutGenerator/static/js/main.281f3c10.js.map",
+    "main.7c6f917a.js.map": "/rutGenerator/static/js/main.7c6f917a.js.map",
     "453.4434bf6a.chunk.js.map": "/rutGenerator/static/js/453.4434bf6a.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.83b7c8d0.css",
-    "static/js/main.281f3c10.js"
+    "static/js/main.7c6f917a.js"
   ]
 }
