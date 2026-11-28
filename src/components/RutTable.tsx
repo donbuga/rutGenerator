@@ -21,8 +21,8 @@ const RutTable: React.FC<RutTableProps> = ({
   const displayPrefixes = isMobile ? prefixes.slice(-3) : prefixes;
 
   return (
-    <div className="overflow-auto w-full justify-center flex">
-      <table className="table-auto bg-white shadow-md rounded">
+    <div className="overflow-auto w-full">
+      <table className="mx-auto table-auto bg-white shadow-md rounded">
         <thead className="bg-gray-200 text-gray-600">
           <tr>
             {displayPrefixes.map((prefix) => (

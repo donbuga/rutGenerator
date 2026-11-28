@@ -8,7 +8,7 @@ const fieldClass = 'w-full rounded border border-gray-300 px-4 py-3 shadow-sm fo
 const labelClass = 'mb-2 block text-sm font-semibold text-gray-700';
 const numberFormat = new Intl.NumberFormat('es-CL');
 const formatRut = (value: number) => numberFormat.format(value);
-const formatAge = (value: number) => `${value} años`;
+const formatAge = (value: number) => `${value} ${value === 1 ? 'año' : 'años'}`;
 const formatMillions = (value: number) => `${numberFormat.format(value / 1000000)} M`;
 
 const RutAgeEstimator: React.FC = () => {

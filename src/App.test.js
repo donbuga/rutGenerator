@@ -80,3 +80,23 @@ test('shows age estimates and handles invalid or unsupported RUTs and ages', () 
   expect(age).toHaveValue(Number(slider.min));
   expect(screen.getByText('Rango aproximado de RUT sin dígito verificador')).toBeInTheDocument();
 });
+
+test('shows 1 año in the age result and range chart', () => {
+  jest.useFakeTimers();
+  try {
+    jest.setSystemTime(new Date(2026, 10, 28, 12));
+    render(<App />);
+    fireEvent.click(screen.getByRole('tab', { name: 'Estimador de edad' }));
+    const panel = screen.getByRole('tabpanel', { name: 'Estimador de edad' });
+    const input = within(panel).getByRole('textbox', { name: 'RUT completo' });
+    fireEvent.change(input, { target: { value: '28.400.000-5' } });
+
+    const result = within(panel).getByText('Edad estimada en 2026').parentElement;
+    expect(within(result).getByText('1 año', { exact: true })).toBeInTheDocument();
+    const chart = within(panel).getByRole('figure');
+    expect(within(chart).getAllByText('1 año', { exact: true }).length).toBeGreaterThan(0);
+    expect(within(panel).queryByText('1 años', { exact: true })).not.toBeInTheDocument();
+  } finally {
+    jest.useRealTimers();
+  }
+});
