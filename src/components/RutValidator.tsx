@@ -124,11 +124,24 @@ const RutValidator: React.FC = () => {
               <button
                 key={key}
                 type="button"
-                aria-label={`Copiar RUT ${label.toLowerCase()}`}
+                aria-label={`Copiar RUT ${result.formats[key]} (${label.toLowerCase()})`}
                 onClick={() => copyRut(result.formats[key])}
-                className="rounded border border-blue-200 bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-800 hover:bg-blue-100 focus-visible:outline-blue-600"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded border border-blue-200 bg-blue-50 px-3 py-2 text-sm font-semibold tabular-nums text-blue-800 hover:bg-blue-100 focus-visible:outline-blue-600"
               >
-                {label}
+                {result.formats[key]}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-4 w-4 shrink-0"
+                >
+                  <rect x="8" y="8" width="12" height="12" rx="2" />
+                  <path d="M16 4H6a2 2 0 0 0-2 2v10" />
+                </svg>
               </button>
             ))}
           </div>

@@ -18,14 +18,16 @@ test('validates, copies the corrected RUT in each format and clears the field', 
     const input = screen.getByRole('textbox', { name: 'RUT completo' });
     fireEvent.change(input, { target: { value: '12.345.678-k' } });
     expect(screen.getByText(/dígito verificador incorrecto/)).toBeInTheDocument();
-    expect(screen.getByText('12.345.678-5')).toBeInTheDocument();
+    expect(screen.getByText('RUT corregido')).toHaveTextContent('12.345.678-5');
 
     for (const [label, value] of [
-      ['Copiar RUT con puntos y guion', '12.345.678-5'],
-      ['Copiar RUT sin puntos, con guion', '12345678-5'],
-      ['Copiar RUT sin puntos ni guion', '123456785'],
+      ['con puntos y guion', '12.345.678-5'],
+      ['sin puntos, con guion', '12345678-5'],
+      ['sin puntos ni guion', '123456785'],
     ]) {
-      fireEvent.click(screen.getByRole('button', { name: label }));
+      const button = screen.getByRole('button', { name: `Copiar RUT ${value} (${label})` });
+      expect(button).toHaveTextContent(value);
+      fireEvent.click(button);
       expect(await screen.findByText(`Copiado: ${value}`)).toBeInTheDocument();
       expect(writeText).toHaveBeenLastCalledWith(value);
     }
@@ -50,5 +52,5 @@ test('calculates the verifier automatically using the same input', () => {
   expect(input).toHaveAttribute('placeholder', 'Ej. 12345678');
   fireEvent.change(input, { target: { value: '12345675' } });
   expect(screen.getByText('Dígito verificador calculado')).toBeInTheDocument();
-  expect(screen.getByText('12.345.675-0')).toBeInTheDocument();
+  expect(screen.getByText('RUT completo')).toHaveTextContent('12.345.675-0');
 });
