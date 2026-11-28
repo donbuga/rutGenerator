@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
 
 test('renders generar ruts button', () => {
@@ -52,5 +52,27 @@ test('calculates the verifier automatically using the same input', () => {
   expect(input).toHaveAttribute('placeholder', 'Ej. 12345678');
   fireEvent.change(input, { target: { value: '12345675' } });
   expect(screen.getByText('Dígito verificador calculado')).toBeInTheDocument();
-  expect(screen.getByText('RUT completo')).toHaveTextContent('12.345.675-0');
+  const panel = screen.getByRole('tabpanel', { name: 'Validador de RUT' });
+  expect(within(panel).getByText('RUT completo')).toHaveTextContent('12.345.675-0');
+});
+
+test('shows age estimates and handles invalid or unsupported RUTs and ages', () => {
+  render(<App />);
+  fireEvent.click(screen.getByRole('tab', { name: 'Estimador de edad' }));
+  const input = screen.getByRole('textbox', { name: 'RUT completo' });
+  fireEvent.change(input, { target: { value: '27.000.000-5' } });
+  expect(screen.getByText(/dígito verificador válido/)).toBeInTheDocument();
+  fireEvent.change(input, { target: { value: '12.345.678-5' } });
+  expect(screen.getByText(/fuera de la cobertura/)).toBeInTheDocument();
+  fireEvent.change(input, { target: { value: '27.000.000-2' } });
+  expect(screen.getByText('Rango aproximado de edades')).toBeInTheDocument();
+
+  fireEvent.change(screen.getByRole('combobox', { name: 'Operación' }), { target: { value: 'age' } });
+  const age = screen.getByRole('spinbutton');
+  const slider = screen.getByRole('slider');
+  fireEvent.change(age, { target: { value: '999' } });
+  expect(screen.getByText(/Ingresa una edad entera/)).toBeInTheDocument();
+  fireEvent.change(slider, { target: { value: slider.min } });
+  expect(age).toHaveValue(Number(slider.min));
+  expect(screen.getByText('Rango aproximado de RUT sin dígito verificador')).toBeInTheDocument();
 });
