@@ -36,9 +36,9 @@ const EstimateRangeChart: React.FC<Props> = ({ range, label, format, formatTick 
       </div>
       <dl className="mt-4 grid grid-cols-3 gap-1 text-center text-xs sm:text-sm">
         {([
-          ['Mínimo', min], ['Central', central], ['Máximo', max],
+          ['Mínimo', min], ['Estimado', central], ['Máximo', max],
         ] as const).map(([name, value]) => (
-          <div key={name} className={name === 'Central' ? 'font-bold text-blue-800' : 'text-gray-700'}>
+          <div key={name} className={name === 'Estimado' ? 'font-bold text-blue-800' : 'text-gray-700'}>
             <dt>{name}</dt>
             <dd className="tabular-nums">{format(value)}</dd>
           </div>

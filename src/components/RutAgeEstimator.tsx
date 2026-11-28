@@ -89,7 +89,7 @@ const RutAgeEstimator: React.FC = () => {
         {direct && ageEstimate && (
           <>
             <div className="mt-5 rounded-lg border border-blue-100 bg-blue-50 p-4">
-              <p className="text-sm font-semibold text-blue-800">Edad central estimada en {year}</p>
+              <p className="text-sm font-semibold text-blue-800">Edad estimada en {year}</p>
               <p className="text-3xl font-bold text-blue-800">{formatAge(ageEstimate.ages.central)}</p>
               <p className="mt-2 text-sm text-gray-700">Año de nacimiento estimado <strong>{ageEstimate.birthYear}</strong></p>
             </div>
@@ -126,7 +126,7 @@ const RutAgeEstimator: React.FC = () => {
         {!direct && rutEstimate && (
           <>
             <div className="mt-5 rounded-lg border border-blue-100 bg-blue-50 p-4">
-              <p className="text-sm font-semibold text-blue-800">Número central de RUT estimado</p>
+              <p className="text-sm font-semibold text-blue-800">Número de RUT estimado</p>
               <p className="text-3xl font-bold text-blue-800">{formatRut(rutEstimate.ruts.central)}</p>
               <p className="mt-2 text-sm text-gray-700">Año de nacimiento correspondiente <strong>{rutEstimate.birthYear}</strong></p>
             </div>
