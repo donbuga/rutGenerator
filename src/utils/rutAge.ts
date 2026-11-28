@@ -53,6 +53,11 @@ export const estimateAge = (rut: number, year = new Date().getFullYear()) => {
   };
 };
 
+export const estimateAgeWithLegacyFormula = (rut: number, year = new Date().getFullYear()) => {
+  const birthYear = Math.round(1930 + 3.5 * (rut / 1000000));
+  return { birthYear, age: birthYear <= year ? year - birthYear : null };
+};
+
 export const estimateRut = (age: number, year = new Date().getFullYear()) => {
   const { min, max } = supportedAges(year);
   if (!Number.isInteger(age) || age < min || age > max) return null;

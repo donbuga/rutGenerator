@@ -1,4 +1,4 @@
-import { ageModelPoints, estimateAge, estimateRut, supportedAges, supportedRuts } from './rutAge';
+import { ageModelPoints, estimateAge, estimateAgeWithLegacyFormula, estimateRut, supportedAges, supportedRuts } from './rutAge';
 
 test('uses observed annual differences to set continuous interpolation segments', () => {
   for (let index = 1; index < ageModelPoints.length - 1; index += 1) {
@@ -51,4 +51,10 @@ test('picks up a new local calendar year at runtime', () => {
   } finally {
     jest.useRealTimers();
   }
+});
+
+test('the legacy formula rounds the birth year and uses the supplied calendar year', () => {
+  expect(estimateAgeWithLegacyFormula(12345678, 2026)).toEqual({ birthYear: 1973, age: 53 });
+  expect(estimateAgeWithLegacyFormula(12345678, 2027)).toEqual({ birthYear: 1973, age: 54 });
+  expect(estimateAgeWithLegacyFormula(30000000, 2026)).toEqual({ birthYear: 2035, age: null });
 });

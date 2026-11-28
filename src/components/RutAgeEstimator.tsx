@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { rutAgeSources } from '../data/rutAgeReference';
-import { estimateAge, estimateRut, supportedAges, supportedRuts } from '../utils/rutAge';
+import { estimateAge, estimateAgeWithLegacyFormula, estimateRut, supportedAges } from '../utils/rutAge';
 import { analyzeRut } from '../utils/rutUtils';
 import EstimateRangeChart from './EstimateRangeChart';
 
@@ -18,8 +18,12 @@ const RutAgeEstimator: React.FC = () => {
   const year = new Date().getFullYear();
   const ageBounds = supportedAges(year);
   const parsed = analyzeRut(rutInput, 'validate');
-  const ageEstimate = parsed.status === 'valid' && 'formats' in parsed
-    ? estimateAge(Number(parsed.formats.hyphenated.split('-')[0]), year)
+  const rutNumber = parsed.status === 'valid' && 'formats' in parsed
+    ? Number(parsed.formats.hyphenated.split('-')[0])
+    : null;
+  const ageEstimate = rutNumber === null ? null : estimateAge(rutNumber, year);
+  const legacyEstimate = rutNumber !== null && !ageEstimate
+    ? estimateAgeWithLegacyFormula(rutNumber, year)
     : null;
   const age = ageInput === '' ? undefined : Number(ageInput);
   const rutEstimate = age === undefined ? null : estimateRut(age, year);
@@ -29,10 +33,8 @@ const RutAgeEstimator: React.FC = () => {
   const direct = mode === 'rut';
 
   let message = '';
-  if (direct && parsed.status !== 'empty' && !ageEstimate) {
-    message = parsed.status === 'valid'
-      ? `RUT fuera de la cobertura del modelo (${formatRut(supportedRuts.min)} a ${formatRut(supportedRuts.max)}, sin dígito verificador).`
-      : 'Ingresa un RUT completo con un dígito verificador válido.';
+  if (direct && parsed.status !== 'empty' && rutNumber === null) {
+    message = 'Ingresa un RUT completo con un dígito verificador válido.';
   } else if (!direct && age !== undefined && !rutEstimate) {
     message = `Ingresa una edad entera de ${ageBounds.min} a ${ageBounds.max} años para ${year}.`;
   }
@@ -93,6 +95,22 @@ const RutAgeEstimator: React.FC = () => {
             </div>
             <EstimateRangeChart range={ageEstimate.ages} label="Rango aproximado de edades" format={formatAge} />
           </>
+        )}
+        {direct && legacyEstimate && (
+          <div className="mt-5 rounded-lg border border-amber-200 bg-amber-50 p-4 text-amber-900">
+            <p className="text-sm font-semibold">Estimación con la fórmula anterior</p>
+            <p className="mt-1 text-sm">Este RUT está fuera de la cobertura del modelo por tramos. La fórmula anterior da un único valor aproximado.</p>
+            {legacyEstimate.age === null ? (
+              <p className="mt-2 font-semibold">
+                Edad no estimable. La fórmula devuelve un año futuro ({legacyEstimate.birthYear}).
+              </p>
+            ) : (
+              <>
+                <p className="mt-2 text-3xl font-bold">{formatAge(legacyEstimate.age)}</p>
+                <p className="mt-2 text-sm">Año de nacimiento estimado <strong>{legacyEstimate.birthYear}</strong></p>
+              </>
+            )}
+          </div>
         )}
         {!direct && rutEstimate && (
           <>
