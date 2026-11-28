@@ -98,8 +98,19 @@ const RutAgeEstimator: React.FC = () => {
         )}
         {direct && legacyEstimate && (
           <div className="mt-5 rounded-lg border border-amber-200 bg-amber-50 p-4 text-amber-900">
-            <p className="text-sm font-semibold">Estimación con la fórmula anterior</p>
-            <p className="mt-1 text-sm">Este RUT está fuera de la cobertura del modelo por tramos. La fórmula anterior da un único valor aproximado.</p>
+            <div className="relative flex flex-wrap items-center justify-between gap-2">
+              <p className="text-sm font-semibold">Estimación con la fórmula genérica</p>
+              <details>
+                <summary className="flex min-h-8 cursor-pointer items-center rounded px-2 text-sm underline focus-visible:outline-amber-700">
+                  Ver fórmula
+                </summary>
+                <div className="absolute right-0 top-full z-10 mt-1 w-full rounded-lg border border-amber-200 bg-white p-3 text-sm shadow-md sm:w-80">
+                  <p><strong>Año de nacimiento</strong> = redondear(1930 + 3,5 × (RUT sin dígito verificador ÷ 1.000.000)).</p>
+                  <p className="mt-2"><strong>Edad estimada</strong> = año actual − año de nacimiento.</p>
+                </div>
+              </details>
+            </div>
+            <p className="mt-1 text-sm">Para este RUT, la fórmula genérica entrega una edad aproximada sin rango.</p>
             {legacyEstimate.age === null ? (
               <p className="mt-2 font-semibold">
                 Edad no estimable. La fórmula devuelve un año futuro ({legacyEstimate.birthYear}).

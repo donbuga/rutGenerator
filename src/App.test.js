@@ -63,13 +63,13 @@ test('shows age estimates and handles invalid or unsupported RUTs and ages', () 
   fireEvent.change(input, { target: { value: '27.000.000-5' } });
   expect(screen.getByText(/dígito verificador válido/)).toBeInTheDocument();
   fireEvent.change(input, { target: { value: '12.345.678-5' } });
-  expect(screen.getByText('Estimación con la fórmula anterior')).toBeInTheDocument();
+  expect(screen.getByText('Estimación con la fórmula genérica')).toBeInTheDocument();
   expect(screen.getByText('1973')).toBeInTheDocument();
   expect(input).toHaveAttribute('aria-invalid', 'false');
   expect(screen.queryByText('Rango aproximado de edades')).not.toBeInTheDocument();
   fireEvent.change(input, { target: { value: '27.000.000-2' } });
   expect(screen.getByText('Rango aproximado de edades')).toBeInTheDocument();
-  expect(screen.queryByText('Estimación con la fórmula anterior')).not.toBeInTheDocument();
+  expect(screen.queryByText('Estimación con la fórmula genérica')).not.toBeInTheDocument();
 
   fireEvent.change(screen.getByRole('combobox', { name: 'Operación' }), { target: { value: 'age' } });
   const age = screen.getByRole('spinbutton');
