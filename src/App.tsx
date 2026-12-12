@@ -175,29 +175,33 @@ const App: React.FC = () => {
             </button>
           ))}
         </div>
-        <section id="panel-ruts" role="tabpanel" aria-labelledby="tab-ruts" hidden={activeTab !== 'ruts'}>
-          <div className="text-center mb-6">
-            <button
-              type="button"
-              aria-label="Generar RUTs"
-              title="Generar RUTs"
-              onClick={generateRutList}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-blue-700 text-white shadow-sm transition hover:bg-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+        <section
+          id="panel-ruts"
+          role="tabpanel"
+          aria-labelledby="tab-ruts"
+          hidden={activeTab !== 'ruts'}
+          className="relative mx-auto w-fit max-w-full pt-10"
+        >
+          <button
+            type="button"
+            aria-label="Regenerar datos"
+            title="Regenerar datos"
+            onClick={generateRutList}
+            className="group absolute right-0 top-0 inline-flex h-11 w-11 items-center justify-center rounded-full bg-blue-700 text-white shadow-md transition-colors hover:bg-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-5 w-5 motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-active:rotate-45"
             >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="h-5 w-5"
-              >
-                <path d="M20 4v5h-5M20 9a8 8 0 1 0 .1 6" />
-              </svg>
-            </button>
-          </div>
+              <path d="M20 4v5h-5M20 9a8 8 0 1 0 .1 6" />
+            </svg>
+          </button>
           <RutTable
             rutsByPrefix={rutsByPrefix}
             usedRuts={usedRuts}

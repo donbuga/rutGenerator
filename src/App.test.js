@@ -1,9 +1,9 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
 
-test('renders generar ruts button', () => {
+test('renders the regenerate data button', () => {
   render(<App />);
-  const buttonElement = screen.getByRole('button', { name: 'Generar RUTs' });
+  const buttonElement = screen.getByRole('button', { name: 'Regenerar datos' });
   expect(buttonElement).toBeInTheDocument();
 });
 
