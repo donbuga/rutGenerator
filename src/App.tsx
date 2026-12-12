@@ -157,7 +157,7 @@ const App: React.FC = () => {
           role="tablist"
           aria-label="Herramientas de RUT"
           onKeyDown={handleTabKeyDown}
-          className="mx-auto mb-6 grid max-w-xl grid-cols-3 gap-1 rounded-xl border border-gray-200 bg-white p-1 shadow-sm"
+          className={`mx-auto grid max-w-xl grid-cols-3 gap-1 rounded-xl border border-gray-200 bg-white p-1 shadow-sm ${activeTab !== 'ruts' ? 'mb-6' : ''}`}
         >
           {tabs.map(({ id, label }) => (
             <button
@@ -180,7 +180,7 @@ const App: React.FC = () => {
           role="tabpanel"
           aria-labelledby="tab-ruts"
           hidden={activeTab !== 'ruts'}
-          className="relative mx-auto w-fit max-w-full pt-10"
+          className="relative mx-auto w-fit max-w-full pt-8"
         >
           <button
             type="button"

@@ -28,13 +28,13 @@ const RutTable: React.FC<RutTableProps> = ({
             {displayPrefixes.map((prefix) => (
               <th
                 key={prefix}
-                className="px-3 py-2 text-left text-sm md:text-base md:px-4"
+                className="px-3 pb-2 pt-3 text-left text-sm md:text-base md:px-4"
               >{`${prefix}xxxxxx-x`}</th>
             ))}
-            <th className="px-3 py-2 text-left text-sm md:text-base md:px-4">
+            <th className="px-3 pb-2 pt-3 text-left text-sm md:text-base md:px-4">
               random-num
             </th>
-            <th className="px-3 py-2 text-left text-sm md:text-base md:px-4">
+            <th className="px-3 pb-2 pt-3 text-left text-sm md:text-base md:px-4">
               random-email
             </th>
           </tr>
